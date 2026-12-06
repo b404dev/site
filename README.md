@@ -54,7 +54,7 @@ Environment files are examples only; the application does not automatically load
 - Edit `portfolio/static/portfolio/site.css` for styling.
 - Documentation code lives in `portfolio/github.py` and `portfolio/rendering.py`.
 
-The terminal illustrations are decorative, not screenshots or live project status.
+The homepage uses decorative terminal illustrations and a screenshot of Abduction.
 The homepage does not call GitHub. Documentation is fetched on first access and
 cached for 15 minutes, including the file index. Nested folders appear in the sidebar.
 Only the root README and `.md` files in `docs/` are included. MDX, executable HTML,

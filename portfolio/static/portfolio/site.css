@@ -487,6 +487,7 @@ h1,h2,h3,p {
 }
 
 .about-strip p {
+  max-width: 62ch;
   font-size: 14px;
   color: var(--muted);
   margin: 0;
@@ -868,17 +869,17 @@ h1,h2,h3,p {
   }
 
   .about-strip {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
     margin: 55px 0 35px;
     gap: 16px;
   }
 
-  .about-strip>div {
-    flex: 1;
-  }
-
   .about-strip .button {
-    margin-left: 50px;
+    grid-column: 2;
+    justify-self: start;
+    margin-left: 0;
   }
 
   .about-strip h2 {
@@ -950,7 +951,7 @@ h1,h2,h3,p {
     gap: 13px;
   }
 
-  .site-header nav>a:nth-child(2) {
+  .site-header .nav-github {
     display: none;
   }
 

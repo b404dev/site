@@ -42,6 +42,17 @@ PROJECTS = {
         "name": "Abduction",
         "owner": "b404dev",
         "repository": "Abduction",
+        "description": (
+            "A desktop app for exploring and reviewing local Git repositories, "
+            "built with Go, TypeScript, and Wails."
+        ),
+        "highlights": (
+            "Switch between repositories, search tracked files, and read highlighted code and rendered Markdown.",
+            "Browse Git history, branches, repository statistics, and pull requests.",
+            "Chat about the code you’re viewing with Codex or Claude, or run local security scans with optional tools.",
+        ),
+        "language": "Go + TypeScript",
+        "category": "Developer tools",
         "url": "https://github.com/b404dev/Abduction",
     },
     "clusterly": {

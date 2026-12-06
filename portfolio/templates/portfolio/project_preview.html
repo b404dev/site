@@ -1,3 +1,4 @@
+{% load static %}
 <div class="project-preview preview-{{ project.slug }}" aria-hidden="true">
   {% if project.slug == "gitm8" %}
   <div class="preview-window">
@@ -36,6 +37,8 @@
     </div>
     <div class="preview-bar preview-footer"><span>Host overview</span><span>systemd</span></div>
   </div>
+  {% elif project.slug == "abduction" %}
+  <img class="preview-window" src="{% static 'portfolio/abduction.png' %}" alt="" loading="lazy" width="1100" height="685">
   {% elif project.slug == "clusterly" %}
   <div class="preview-window">
     <div class="preview-bar">

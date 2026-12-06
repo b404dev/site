@@ -20,8 +20,9 @@
       <a class="wordmark" href="{% url 'home' %}" aria-label="b404dev home"><span class="logo-mark">b<span>_</span></span>b404<span class="muted">dev</span></a>
       <nav aria-label="Main navigation">
         <a href="{% url 'home' %}#projects">Projects</a>
-        <a href="https://github.com/b404dev">GitHub</a>
-        <a class="nav-contact" href="https://www.linkedin.com/in/billy-slade/">Let’s connect</a>
+        <a href="{% url 'home' %}#about">About</a>
+        <a class="nav-github" href="https://github.com/b404dev">GitHub</a>
+        <a class="nav-contact" href="https://www.linkedin.com/in/billy-slade/">LinkedIn</a>
       </nav>
     </header>
     {% block content %}

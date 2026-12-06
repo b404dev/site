@@ -205,10 +205,14 @@ body:has(.ambient-background) {
 .cluster-activity span:nth-child(3n) { height: 95%; }
 
 .preview-abduction {
-  min-height: 200px;
   background:
     radial-gradient(ellipse at 50% 90%, #3d2861, transparent 72%),
     radial-gradient(circle at 50% 38%, #29394c, #151721 78%);
+}
+
+.preview-abduction img {
+  display: block;
+  height: auto;
 }
 
 .preview-title {
