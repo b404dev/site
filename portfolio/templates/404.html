@@ -1,0 +1,11 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}
+Page not found — b404dev
+{% endblock %}
+{% block content %}
+<main id="main" class="error-page">
+  <p class="eyebrow">404 / NOTHING HERE</p>
+  <h1>A path less travelled.</h1>
+  <p>That page or documentation file couldn’t be found.</p><a class="button primary" href="{% url 'home' %}">Back to projects</a>
+</main>
+{% endblock %}

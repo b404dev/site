@@ -1,0 +1,229 @@
+/* Keep the moving light behind the page and clip it to the viewport. */
+body:has(.ambient-background) {
+  isolation: isolate;
+}
+
+.ambient-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-background::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse at 72% 25%, #24564966, transparent 39%),
+    radial-gradient(ellipse at 24% 67%, #252f635c, transparent 41%);
+}
+
+.ambient-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#c0dfff0b 1px, transparent 1px),
+    linear-gradient(90deg, #c0dfff0b 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 54% 42%, #000 3%, transparent 77%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-background::before {
+    animation: ambient-drift 38s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ambient-drift {
+  from { transform: translate3d(-6%, -4%, 0) rotate(-7deg); }
+  to { transform: translate3d(7%, 5%, 0) rotate(8deg); }
+}
+
+/* The windows are illustrations. Real project actions sit in the card copy. */
+.project-preview {
+  --preview-ink: #e2e9f5;
+  --preview-muted: #a6b4ca;
+  --preview-accent: #9fbdff;
+  --preview-line: #ffffff25;
+  --preview-surface: #151b28;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  padding: clamp(16px, 3vw, 36px);
+  background: radial-gradient(ellipse at 65% 37%, #2a3751, #111620 76%);
+  border-right: 1px solid var(--border);
+}
+
+.preview-window {
+  width: min(100%, 420px);
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--preview-line);
+  border-radius: 9px;
+  background: var(--preview-surface);
+  color: var(--preview-ink);
+  box-shadow: 0 18px 45px #0007;
+  font: 11px/1.55 var(--mono);
+}
+
+.preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--preview-line);
+  color: var(--preview-muted);
+}
+
+.preview-bar strong,
+.preview-selected {
+  color: var(--preview-accent);
+}
+
+.preview-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  min-height: 116px;
+}
+
+.preview-nav,
+.preview-pane {
+  min-width: 0;
+  padding: 10px;
+}
+
+.preview-nav {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  border-right: 1px solid var(--preview-line);
+  color: var(--preview-muted);
+}
+
+.preview-label {
+  display: block;
+  color: var(--preview-muted);
+  margin-bottom: 6px;
+}
+
+.preview-selected {
+  padding: 3px 5px;
+  background: #ffffff0f;
+  border-radius: 4px;
+}
+
+.preview-footer {
+  border-top: 1px solid var(--preview-line);
+  border-bottom: 0;
+}
+
+.preview-gitm8 {
+  --preview-surface: #1e1e2e;
+  --preview-accent: #cba6f7;
+  background: radial-gradient(ellipse at 64% 35%, #423456, #141522 78%);
+}
+
+.preview-pane pre {
+  margin: 12px 0 0;
+  font: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diff-context { color: var(--preview-muted); }
+.diff-remove { color: #f38ba8; }
+.diff-add { color: #a6e3a1; }
+
+.preview-systemdoc {
+  --preview-surface: #111e18;
+  --preview-accent: #a3efc1;
+  background: radial-gradient(ellipse at 65% 32%, #214e3c, #101c19 78%);
+}
+
+.service-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--preview-line);
+}
+
+.service-row span:last-child { color: var(--preview-accent); }
+
+.preview-clusterly {
+  --preview-surface: #1e1f20;
+  --preview-accent: #8ab4f8;
+  background: radial-gradient(ellipse at 65% 34%, #303c68, #131724 77%);
+}
+
+.preview-clusterly .preview-window { font-family: var(--sans); }
+
+.preview-clusterly .preview-nav {
+  border-right: 2px solid transparent;
+  border-image: linear-gradient(#4285f4, #a142f4, #24c1e0, #34a853) 1;
+}
+
+.cluster-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cluster-metrics > span {
+  display: grid;
+  padding: 5px 7px;
+  background: #ffffff0c;
+  border: 1px solid var(--preview-line);
+  border-radius: 5px;
+}
+
+.cluster-metrics strong {
+  font-size: 16px;
+  color: var(--preview-accent);
+}
+
+.cluster-activity {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  height: 35px;
+  margin-top: 7px;
+}
+
+.cluster-activity span {
+  flex: 1;
+  height: 72%;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(#8ab4f8, #8ab4f826);
+}
+
+.cluster-activity span:nth-child(even) { height: 46%; }
+.cluster-activity span:nth-child(3n) { height: 95%; }
+
+.preview-abduction {
+  min-height: 200px;
+  background:
+    radial-gradient(ellipse at 50% 90%, #3d2861, transparent 72%),
+    radial-gradient(circle at 50% 38%, #29394c, #151721 78%);
+}
+
+.preview-title {
+  text-align: center;
+  color: #eee4ff;
+  font: 600 clamp(16px, 2vw, 25px) var(--mono);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  text-shadow: 0 0 26px #cda4ff90;
+}
+
+@media (max-width: 760px) {
+  .project-preview {
+    min-height: 205px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}

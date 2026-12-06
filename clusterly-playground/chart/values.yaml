@@ -1,0 +1,7 @@
+web:
+  image: nginx:stable-alpine
+  replicas: 2
+
+traffic:
+  image: busybox:1.37.0
+  replicas: 1

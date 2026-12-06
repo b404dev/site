@@ -1,0 +1,32 @@
+{% load static %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0e12">
+    <meta name="description" content="Billy Slade's corner of the internet. Open-source projects, developer tools, and their documentation.">
+    <title>
+    {% block title %}
+    Billy Slade — things worth building
+    {% endblock %}
+    </title>
+    <link rel="icon" href="{% static 'portfolio/favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'portfolio/site.css' %}">
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="{% url 'home' %}" aria-label="b404dev home"><span class="logo-mark">b<span>_</span></span>b404<span class="muted">dev</span></a>
+      <nav aria-label="Main navigation">
+        <a href="{% url 'home' %}#projects">Projects</a>
+        <a href="https://github.com/b404dev">GitHub</a>
+        <a class="nav-contact" href="https://www.linkedin.com/in/billy-slade/">Let’s connect</a>
+      </nav>
+    </header>
+    {% block content %}
+    {% endblock %}
+    <footer class="site-footer"><a class="footer-name" href="{% url 'home' %}">b404dev<span> / Billy Slade</span></a><span>Built with care. Shared with everyone.</span><a href="https://github.com/b404dev">Find me on GitHub</a>
+    </footer>
+  </body>
+</html>

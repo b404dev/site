@@ -1,0 +1,61 @@
+<div class="project-preview preview-{{ project.slug }}" aria-hidden="true">
+  {% if project.slug == "gitm8" %}
+  <div class="preview-window">
+    <div class="preview-bar"><strong>gitm8</strong><span>main · 2 changes</span></div>
+    <div class="preview-split">
+      <div class="preview-nav">
+        <span class="preview-label">Changes</span>
+        <span class="preview-selected">M  main.go</span>
+        <span>M  README.md</span>
+      </div>
+      <div class="preview-pane">
+        <span class="preview-label">main.go · diff</span>
+        <pre><span class="diff-context">@@ main @@</span>
+<span class="diff-remove">− render(status)</span>
+<span class="diff-add">+ render(summary)</span></pre>
+      </div>
+    </div>
+    <div class="preview-bar preview-footer"><span>d diff</span><span>s stage</span><span>c commit</span></div>
+  </div>
+  {% elif project.slug == "systemdoc" %}
+  <div class="preview-window">
+    <div class="preview-bar"><strong>systemdoc</strong><span>linux / local host</span></div>
+    <div class="preview-split">
+      <div class="preview-nav">
+        <span class="preview-selected">Services</span>
+        <span>Containers</span>
+        <span>Processes</span>
+        <span>Ports</span>
+      </div>
+      <div class="preview-pane">
+        <span class="preview-label">System services</span>
+        <div class="service-row"><span>docker</span><span>active</span></div>
+        <div class="service-row"><span>sshd</span><span>active</span></div>
+        <div class="service-row"><span>cron</span><span>active</span></div>
+      </div>
+    </div>
+    <div class="preview-bar preview-footer"><span>Host overview</span><span>systemd</span></div>
+  </div>
+  {% elif project.slug == "clusterly" %}
+  <div class="preview-window">
+    <div class="preview-bar">
+      <span class="window-lights"><i></i><i></i><i></i></span><strong>Clusterly</strong><span></span>
+    </div>
+    <div class="preview-split">
+      <div class="preview-nav">
+        <span class="preview-selected">Overview</span>
+        <span>Workloads</span>
+        <span>Helm</span>
+        <span>Terminal</span>
+      </div>
+      <div class="preview-pane">
+        <span class="preview-label">Cluster overview</span>
+        <div class="cluster-metrics"><span>Nodes <strong>3</strong></span><span>Pods <strong>12</strong></span></div>
+        <div class="cluster-activity"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="preview-title">{{ project.name }}</div>
+  {% endif %}
+</div>

@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-traffic
+  labels:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/name: traffic
+spec:
+  replicas: {{ .Values.traffic.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/name: traffic
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/name: traffic
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: traffic
+          image: {{ .Values.traffic.image | quote }}
+          command:
+            - /bin/sh
+            - -c
+            - |
+              while true; do
+                if wget -q -T 3 -O /dev/null "$TARGET"; then
+                  echo "$(date -u +%FT%TZ) GET $TARGET OK"
+                else
+                  echo "$(date -u +%FT%TZ) GET $TARGET failed" >&2
+                fi
+                sleep 2
+              done
+          env:
+            - name: TARGET
+              value: "http://{{ .Release.Name }}-web/"
+          resources:
+            requests:
+              cpu: 10m
+              memory: 8Mi
+            limits:
+              cpu: 100m
+              memory: 32Mi

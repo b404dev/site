@@ -1,0 +1,61 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}
+{{ project.name }} documentation — b404dev
+{% endblock %}
+{% block content %}
+<main id="main" class="docs-main">
+  <div class="docs-heading">
+    <div>
+      <p class="eyebrow">PROJECT DOCUMENTATION</p>
+      <h1>{{ project.name }}<span class="terminal-green"> / docs</span></h1>
+    </div><a class="text-link" href="{{ project.url }}">View repository on GitHub</a>
+  </div>
+  <div class="docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <details open>
+        <summary>Browse documentation
+        </summary>
+        <nav aria-label="Documentation pages">
+          {% for folder, files in groups %}
+          <p class="docs-group">{{ folder }}</p>
+          {% for file in files %}
+          <a href="{% url 'document' project.slug file.path %}"
+          {% if file.path == document %}
+          aria-current="page"
+          {% endif %}
+          >{{ file.label }}</a>
+          {% endfor %}
+          {% empty %}
+          <p class="muted">Documentation from the repository will appear here.</p>
+          {% endfor %}
+        </nav>
+      </details>
+      {% if static_export %}
+      <p class="docs-cache-note">From the repository.<br>Updated when the site is built.</p>
+      {% else %}
+      <p class="docs-cache-note">From the repository.<br>Refreshed every 15 minutes.</p>
+      {% endif %}
+    </aside>
+    <div class="docs-panel">
+      {% if error %}
+      <div class="docs-state" role="status"><span class="state-icon" aria-hidden="true">&gt;_</span>
+        <h2>Can’t load the docs just yet.</h2>
+        <p>{{ error }}</p>
+        <div class="hero-actions">{% if not static_export %}<a class="button primary" href="{{ request.path }}">Retry</a>{% endif %}<a class="text-link" href="{{ project.url }}">View on GitHub</a>
+        </div>
+      </div>
+      {% elif empty %}
+      <div class="docs-state">
+        <h2>No Markdown documentation found.</h2>
+        <p>This project doesn’t have a README or Markdown files in docs/ yet.</p><a class="button secondary" href="{{ project.url }}">Browse the repository</a>
+      </div>
+      {% else %}
+      <div class="document-path">{{ document }}
+      </div>
+      <article class="markdown">{{ content }}
+      </article>
+      {% endif %}
+    </div>
+  </div>
+</main>
+{% endblock %}
