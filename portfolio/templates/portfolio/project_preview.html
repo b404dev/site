@@ -1,4 +1,3 @@
-{% load static %}
 <div class="project-preview preview-{{ project.slug }}" aria-hidden="true">
   {% if project.slug == "gitm8" %}
   <div class="preview-window">
@@ -38,7 +37,26 @@
     <div class="preview-bar preview-footer"><span>Host overview</span><span>systemd</span></div>
   </div>
   {% elif project.slug == "abduction" %}
-  <img class="preview-window" src="{% static 'portfolio/abduction.png' %}" alt="" loading="lazy" width="1100" height="685">
+  <div class="preview-window">
+    <div class="preview-bar"><strong>Abduction</strong><span>local / main</span></div>
+    <div class="preview-split">
+      <div class="preview-nav">
+        <span class="preview-label">Explorer</span>
+        <span>frontend/</span>
+        <span class="preview-selected">main.go</span>
+        <span>README.md</span>
+      </div>
+      <div class="preview-pane">
+        <span class="preview-label">main.go</span>
+        <pre><span class="abduction-keyword">package</span> main
+
+<span class="abduction-keyword">func</span> main() {
+  <span class="abduction-call">openWindow</span>()
+}</pre>
+      </div>
+    </div>
+    <div class="preview-bar preview-footer"><span>Code search</span><span>Git history</span></div>
+  </div>
   {% elif project.slug == "clusterly" %}
   <div class="preview-window">
     <div class="preview-bar">
