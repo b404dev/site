@@ -38,43 +38,26 @@
   </div>
   {% elif project.slug == "abduction" %}
   <div class="preview-window">
-    <div class="preview-bar"><strong>Abduction</strong><span>local / main</span></div>
+    <div class="preview-bar abduction-toolbar">
+      <strong><span class="abduction-mark">◈</span> Abduction</strong>
+      <span class="abduction-branch">↳ main</span>
+    </div>
     <div class="preview-split">
       <div class="preview-nav">
         <span class="preview-label">Explorer</span>
-        <span>frontend/</span>
+        <span class="abduction-folder">▸ frontend/</span>
         <span class="preview-selected">main.go</span>
         <span>README.md</span>
       </div>
       <div class="preview-pane">
-        <span class="preview-label">main.go</span>
-        <pre><span class="abduction-keyword">package</span> main
-
-<span class="abduction-keyword">func</span> main() {
-  <span class="abduction-call">openWindow</span>()
-}</pre>
+        <span class="abduction-tab">main.go</span>
+        <pre><span class="abduction-line"><span class="abduction-keyword">func</span> browse() {</span>
+<span class="abduction-line">  repo := <span class="abduction-call">open</span>()</span>
+<span class="abduction-line">  <span class="abduction-call">showTree</span>(repo)</span>
+<span class="abduction-line">}</span></pre>
       </div>
     </div>
-    <div class="preview-bar preview-footer"><span>Code search</span><span>Git history</span></div>
-  </div>
-  {% elif project.slug == "clusterly" %}
-  <div class="preview-window">
-    <div class="preview-bar">
-      <span class="window-lights"><i></i><i></i><i></i></span><strong>Clusterly</strong><span></span>
-    </div>
-    <div class="preview-split">
-      <div class="preview-nav">
-        <span class="preview-selected">Overview</span>
-        <span>Workloads</span>
-        <span>Helm</span>
-        <span>Terminal</span>
-      </div>
-      <div class="preview-pane">
-        <span class="preview-label">Cluster overview</span>
-        <div class="cluster-metrics"><span>Nodes <strong>3</strong></span><span>Pods <strong>12</strong></span></div>
-        <div class="cluster-activity"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      </div>
-    </div>
+    <div class="preview-bar preview-footer"><span>Search</span><span>History</span><span>Pull requests</span></div>
   </div>
   {% else %}
   <div class="preview-title">{{ project.name }}</div>

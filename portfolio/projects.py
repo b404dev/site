@@ -1,19 +1,44 @@
 """The curated portfolio. Add another entry here to feature another repository."""
 
 PROJECTS = {
+    "clusterly": {
+        "slug": "clusterly",
+        "name": "Clusterly",
+        "status": "Launch preview",
+        "category": "Kubernetes",
+        "summary": "View cluster",
+        "description": "A Kubernetes console for macOS that uses the kubectl and Helm tools on your Mac.",
+        "highlights": (
+            "Check node readiness and spot pods that need attention.",
+            "Track CPU and memory usage across the cluster and by node.",
+            "Browse Helm releases and preview changes before applying them.",
+        ),
+    },
+    "abduction": {
+        "slug": "abduction",
+        "name": "Abduction",
+        "owner": "b404dev",
+        "repository": "Abduction",
+        "summary": "Read code",
+        "description": "A desktop workspace for browsing local Git repositories.",
+        "highlights": (
+            "Search source, read Markdown, and browse Git history and pull requests.",
+            "Add Codex, Claude, or local security scanners as optional tools.",
+        ),
+        "language": "Go + TypeScript",
+        "category": "Developer tools",
+        "url": "https://github.com/b404dev/Abduction",
+    },
     "gitm8": {
         "slug": "gitm8",
         "name": "gitm8",
         "owner": "b404dev",
         "repository": "gitm8",
-        "description": (
-            "A keyboard-driven Git dashboard for the work you do every day. "
-            "It uses the Git installed on your machine, so your existing settings, hooks, and signing still work."
-        ),
+        "summary": "Stage changes",
+        "description": "A keyboard-driven Git dashboard that uses your existing Git.",
         "highlights": (
-            "Preview changed files and review diffs before staging or committing.",
-            "Switch branches, rebase, and browse recent commits from the dashboard.",
-            "Open or create pull requests through the GitHub CLI.",
+            "Review diffs, stage files, and commit with your existing hooks and signing.",
+            "Rebase, switch branches, and open pull requests.",
         ),
         "language": "Go",
         "category": "Developer tools",
@@ -24,50 +49,14 @@ PROJECTS = {
         "name": "systemdoc",
         "owner": "b404dev",
         "repository": "systemdoc",
-        "description": (
-            "A terminal dashboard for troubleshooting a single Linux host. "
-            "See what’s running, what’s listening, and what’s using storage in one place."
-        ),
+        "summary": "Inspect Linux",
+        "description": "A terminal dashboard for troubleshooting a Linux host.",
         "highlights": (
-            "Inspect systemd services and running processes alongside Docker containers and single-node Kubernetes pods.",
-            "Check listening ports, storage, and Sysdig activity from the same screen.",
-            "Review actions before they run.",
+            "Inspect services, processes, containers, and pods.",
+            "Check ports, disk use, and Sysdig activity.",
         ),
         "language": "Go",
         "category": "Observability",
         "url": "https://github.com/b404dev/systemdoc",
-    },
-    "abduction": {
-        "slug": "abduction",
-        "name": "Abduction",
-        "owner": "b404dev",
-        "repository": "Abduction",
-        "description": (
-            "A desktop app for exploring and reviewing local Git repositories, "
-            "built with Go, TypeScript, and Wails."
-        ),
-        "highlights": (
-            "Switch between repositories, search tracked files, and read highlighted code and rendered Markdown.",
-            "Browse Git history, branches, repository statistics, and pull requests.",
-            "Chat about the code you’re viewing with Codex or Claude, or run local security scans with optional tools.",
-        ),
-        "language": "Go + TypeScript",
-        "category": "Developer tools",
-        "url": "https://github.com/b404dev/Abduction",
-    },
-    "clusterly": {
-        "slug": "clusterly",
-        "name": "Clusterly",
-        "status": "To be released",
-        "category": "Kubernetes",
-        "description": (
-            "A native macOS console for Kubernetes. It works with the kubectl and Helm tools "
-            "already on your Mac and shows the commands it runs."
-        ),
-        "highlights": (
-            "Explore node and pod health with a cluster map, usage charts, and live pod logs.",
-            "Open a terminal pointed at the selected cluster and browse Helm releases.",
-            "Preview commands and confirm changes before applying them.",
-        ),
     },
 }

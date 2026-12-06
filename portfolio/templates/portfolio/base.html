@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0e12">
-    <meta name="description" content="Billy Slade's corner of the internet. Open-source projects, developer tools, and their documentation.">
+    <meta name="description" content="Bill Slade's corner of the internet. Open-source projects, developer tools, and their documentation.">
     <title>
     {% block title %}
-    Billy Slade — things worth building
+    Bill Slade — things worth building
     {% endblock %}
     </title>
     <link rel="icon" href="{% static 'portfolio/favicon.svg' %}" type="image/svg+xml">
@@ -21,13 +21,15 @@
       <nav aria-label="Main navigation">
         <a href="{% url 'home' %}#projects">Projects</a>
         <a href="{% url 'home' %}#about">About</a>
-        <a class="nav-github" href="https://github.com/b404dev">GitHub</a>
+        <a href="https://github.com/b404dev">GitHub</a>
         <a class="nav-contact" href="https://www.linkedin.com/in/billy-slade/">LinkedIn</a>
       </nav>
     </header>
     {% block content %}
     {% endblock %}
-    <footer class="site-footer"><a class="footer-name" href="{% url 'home' %}">b404dev<span> / Billy Slade</span></a><span>Built with care. Shared with everyone.</span><a href="https://github.com/b404dev">Find me on GitHub</a>
+    <footer class="site-footer">
+      <a class="footer-name" href="{% url 'home' %}">b404dev<span> / Bill Slade</span></a>
+      <a href="https://github.com/b404dev">GitHub <span aria-hidden="true">↗</span></a>
     </footer>
   </body>
 </html>

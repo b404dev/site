@@ -1,6 +1,6 @@
 # b404dev — personal projects
 
-A small Django site for Billy Slade's open-source projects. Server-rendered pages,
+A small Django site for Bill Slade's open-source projects. Server-rendered pages,
 plain CSS, no JavaScript build system. Documentation comes from each configured
 repository's README and Markdown files under `docs/`.
 

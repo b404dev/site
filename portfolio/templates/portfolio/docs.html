@@ -3,14 +3,23 @@
 {{ project.name }} documentation — b404dev
 {% endblock %}
 {% block content %}
-<main id="main" class="docs-main">
+<main id="main" class="docs-main" tabindex="-1">
+  <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+    <a href="{% url 'home' %}#projects">Projects</a>
+    <span aria-hidden="true">/</span>
+    <a href="{% url 'home' %}#{{ project.slug }}">{{ project.name }}</a>
+  </nav>
   <div class="docs-heading">
-    <div>
-      <p class="eyebrow">PROJECT DOCUMENTATION</p>
-      <h1>{{ project.name }}<span class="terminal-green"> / docs</span></h1>
-    </div><a class="text-link" href="{{ project.url }}">View repository on GitHub</a>
+    <h1>{{ project.name }}<span class="terminal-green"> / docs</span></h1>
+    {% if not error and not empty %}
+    <div class="docs-actions">
+      {% if groups %}<a class="text-link" href="#document-content">Skip to document <span aria-hidden="true">↓</span></a>{% endif %}
+      <a class="text-link" href="{{ project.url }}">View on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+    {% endif %}
   </div>
-  <div class="docs-layout">
+  <div class="docs-layout{% if groups %} has-sidebar{% endif %}">
+    {% if groups %}
     <aside class="docs-sidebar" aria-label="Documentation navigation">
       <details open>
         <summary>Browse documentation
@@ -25,8 +34,6 @@
           {% endif %}
           >{{ file.label }}</a>
           {% endfor %}
-          {% empty %}
-          <p class="muted">Documentation from the repository will appear here.</p>
           {% endfor %}
         </nav>
       </details>
@@ -36,6 +43,7 @@
       <p class="docs-cache-note">From the repository.<br>Refreshed every 15 minutes.</p>
       {% endif %}
     </aside>
+    {% endif %}
     <div class="docs-panel">
       {% if error %}
       <div class="docs-state" role="status"><span class="state-icon" aria-hidden="true">&gt;_</span>
@@ -52,7 +60,7 @@
       {% else %}
       <div class="document-path">{{ document }}
       </div>
-      <article class="markdown">{{ content }}
+      <article class="markdown" id="document-content" tabindex="-1">{{ content }}
       </article>
       {% endif %}
     </div>
