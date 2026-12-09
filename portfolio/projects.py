@@ -59,4 +59,19 @@ PROJECTS = {
         "category": "Observability",
         "url": "https://github.com/b404dev/systemdoc",
     },
+    "ipam": {
+        "slug": "ipam",
+        "name": "IPAM",
+        "owner": "b404dev",
+        "repository": "IPAM",
+        "summary": "Manage IPs",
+        "description": "A rootless IP address manager for homelabs and small networks on Linux.",
+        "highlights": (
+            "Discover devices on your LAN and keep names, notes, and tags across scans.",
+            "Find available addresses from the terminal UI or script the JSON CLI.",
+        ),
+        "language": "Rust",
+        "category": "Networking",
+        "url": "https://github.com/b404dev/IPAM",
+    },
 }

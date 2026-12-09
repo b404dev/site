@@ -113,6 +113,8 @@ class ViewTests(SimpleTestCase):
         response = self.client.get("/")
         self.assertContains(response, "Small tools.")
         self.assertContains(response, "Read the docs")
+        self.assertContains(response, 'href="/projects/ipam/docs/"')
+        self.assertContains(response, 'href="https://github.com/b404dev/IPAM"')
         self.assertIn("object-src 'none'", response.headers["Content-Security-Policy"])
         self.assertEqual(response.headers["X-Frame-Options"], "DENY")
 

@@ -59,6 +59,24 @@
     </div>
     <div class="preview-bar preview-footer"><span>Search</span><span>History</span><span>Pull requests</span></div>
   </div>
+  {% elif project.slug == "ipam" %}
+  <div class="preview-window">
+    <div class="preview-bar"><strong>IPAM</strong><span>Local network</span></div>
+    <div class="preview-split">
+      <div class="preview-nav">
+        <span class="preview-selected">Hosts</span>
+        <span>Reservations</span>
+        <span>Network map</span>
+      </div>
+      <div class="preview-pane">
+        <span class="preview-label">Discovered hosts</span>
+        <div class="service-row"><span>192.168.1.1</span><span>router</span></div>
+        <div class="service-row"><span>192.168.1.20</span><span>nas</span></div>
+        <div class="service-row"><span>192.168.1.30</span><span>lab</span></div>
+      </div>
+    </div>
+    <div class="preview-bar preview-footer"><span>s scan</span><span>n next free</span></div>
+  </div>
   {% else %}
   <div class="preview-title">{{ project.name }}</div>
   {% endif %}
